@@ -1,0 +1,7 @@
+---
+# Fedora splits openssl/engine.h, which tor requires, out of openssl-devel
+tor_dep_os_pkgs:
+  - libevent-devel
+  - openssl-devel
+  - openssl-devel-engine
+  - zlib-devel
