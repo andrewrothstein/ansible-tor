@@ -1,5 +1,8 @@
 ---
-tor_dep_os_pkgs:
-  - libevent-devel
-  - openssl-devel
-  - zlib-devel
+# tor >= 0.4.9.18 needs autoconf >= 2.70 to run autogen.sh. EL9 ships 2.69 and
+# offers 2.71 as the AppStream package autoconf271, installed under /opt/rh.
+tor_el9: '{{ ansible_distribution_major_version == "9" }}'
+tor_dep_os_pkgs: >-
+  {{ ["libevent-devel", "openssl-devel", "zlib-devel"]
+     + (["autoconf271"] if tor_el9 else []) }}
+tor_autogen_path_prefix: '{{ "/opt/rh/autoconf271/bin:" if tor_el9 else "" }}'
