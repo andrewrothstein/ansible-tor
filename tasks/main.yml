@@ -53,6 +53,8 @@
       args:
         chdir: '{{ tor_src_dir }}'
         creates: '{{ tor_src_dir }}/configure'
+      environment:
+        PATH: '{{ tor_autogen_path_prefix | default("") }}{{ ansible_env.PATH }}'
 
     - name: Executing '{{ tor_configure_cmd }}'
       become: true
