@@ -5,3 +5,5 @@
   version: v3.2.10
 - name: andrewrothstein.gcc_toolbox
   version: 2.2.0
+- name: andrewrothstein.epel
+  version: v1.2.1

@@ -1,8 +1,11 @@
 ---
-# tor >= 0.4.9.18 needs autoconf >= 2.70 to run autogen.sh. EL9 ships 2.69 and
-# offers 2.71 as the AppStream package autoconf271, installed under /opt/rh.
+# tor >= 0.4.9.18 needs autoconf >= 2.70 to generate its configure script.
+# EL9 ships 2.69; EPEL offers 2.71 as autoconf2.7x, whose programs carry a 27
+# suffix, so autoreconf27 is run in place of autogen.sh (which only wraps
+# autoreconf with these same options).
 tor_el9: '{{ ansible_distribution_major_version == "9" }}'
 tor_dep_os_pkgs: >-
   {{ ["libevent-devel", "openssl-devel", "zlib-devel"]
-     + (["autoconf271"] if tor_el9 else []) }}
-tor_autogen_path_prefix: '{{ "/opt/rh/autoconf271/bin:" if tor_el9 else "" }}'
+     + (["autoconf2.7x"] if tor_el9 else []) }}
+tor_autogen_exe: >-
+  {{ "autoreconf27 -i -f -W all,error" if tor_el9 else tor_src_dir ~ "/autogen.sh" }}
