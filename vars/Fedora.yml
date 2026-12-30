@@ -1,7 +1,8 @@
 ---
 # Fedora splits openssl/engine.h, which tor requires, out of openssl-devel
-tor_dep_os_pkgs:
+# Fedora 45 no longer has openssl-devel-engine
+tor_dep_os_pkgs: '{{ tor_fedora_pkgs + (["openssl-devel-engine"] if ansible_distribution_major_version is version("45", "<") else []) }}'
+tor_fedora_pkgs:
   - libevent-devel
   - openssl-devel
-  - openssl-devel-engine
   - zlib-devel

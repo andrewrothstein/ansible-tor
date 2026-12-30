@@ -1,9 +1,22 @@
 ---
+# Installed from git at fixed commits rather than through Ansible Galaxy.
+# v1.3.0
 - name: andrewrothstein.bash
-  version: v1.2.2
+  src: https://github.com/andrewrothstein/ansible-bash.git
+  scm: git
+  version: fe9a9379d21843461005e66c1cc7677ffb924b00
+# v3.3.0
 - name: andrewrothstein.git
-  version: v3.2.10
+  src: https://github.com/andrewrothstein/ansible-git.git
+  scm: git
+  version: e51f54ef3cb492d97f26931092b2561afcd345f6
+# 2.2.0
 - name: andrewrothstein.gcc_toolbox
-  version: 2.2.0
+  src: https://github.com/andrewrothstein/ansible-gcc_toolbox.git
+  scm: git
+  version: f60492dd02f6ff9b408390eace3c01ee6343ec0a
+# v1.2.2
 - name: andrewrothstein.epel
-  version: v1.2.1
+  src: https://github.com/andrewrothstein/ansible-epel.git
+  scm: git
+  version: f48eec297284129d374d7dfe4ba46385c9e4415b
